@@ -1,0 +1,536 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f8fb;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= HEADER ================= */
+.header {
+  background: linear-gradient(90deg, #0b5ed7, #0d6efd);
+  color: white;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.tagline {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ================= CARD ================= */
+.card {
+  background: white;
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* CENTERED CARD (before explain) */
+.card.centered {
+  max-width: 520px;
+}
+
+/* SPLIT CARD (after explain) */
+.card.split {
+  max-width: 1100px;
+}
+
+/* ================= LAYOUT ================= */
+.card-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.left-panel,
+.right-panel {
+  flex: 1;
+}
+
+/* SINGLE PANEL CENTER FIX */
+.single-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.single-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.single-panel .upload-box,
+.single-panel .placeholder,
+.single-panel .analyze-btn {
+  max-width: 520px;
+  width: 100%;
+}
+
+
+/* ================= TEXT ================= */
+.card h1 {
+  color: #0b5ed7;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ================= HOW IT WORKS ================= */
+.how-it-works {
+  background: #f1f6ff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+.how-it-works p {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.how-it-works ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+/* ================= UPLOAD ================= */
+.upload-box {
+  display: block;
+  border: 2px dashed #0d6efd;
+  color: #0d6efd;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  margin-bottom: 15px;
+  transition: background 0.3s;
+}
+
+.upload-box:hover {
+  background: #eef5ff;
+}
+
+/* ================= PLACEHOLDER ================= */
+.placeholder {
+  border: 2px dashed #cfe2ff;
+  border-radius: 12px;
+  padding: 30px;
+  margin: 15px 0;
+  background: #f8fbff;
+  text-align: center;
+  color: #6c757d;
+}
+
+.placeholder-icon {
+  font-size: 46px;
+  margin-bottom: 8px;
+}
+
+.placeholder p {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.placeholder span {
+  font-size: 13px;
+}
+
+/* ================= IMAGE PREVIEW ================= */
+.preview {
+  width: 100%;
+  border-radius: 10px;
+  margin: 15px 0;
+  border: 1px solid #ddd;
+}
+
+/* ================= BUTTON ================= */
+.analyze-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #0b5ed7, #0d6efd);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.analyze-btn:hover {
+  opacity: 0.95;
+}
+
+/* ================= RESULT ================= */
+.result {
+  margin-top: 20px;
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.pneumonia {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.normal {
+  color: #198754;
+  font-weight: bold;
+}
+
+.uncertain {
+  color: #fd7e14;
+  font-weight: bold;
+}
+
+.invalid-msg {
+  margin-top: 10px;
+  color: #dc3545;
+  font-weight: 600;
+  background: #fdecea;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* ================= GRAD-CAM ================= */
+.gradcam-legend {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.gradcam-legend ul {
+  list-style: none;
+  padding: 0;
+}
+
+.gradcam-legend li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.dot-red {
+  background: linear-gradient(45deg, red, yellow);
+}
+
+.dot-blue {
+  background: linear-gradient(45deg, green, blue);
+}
+
+.dot-gray {
+  background: #ccc;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+  padding: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .card-layout {
+    flex-direction: column;
+  }
+
+  .card.split {
+    max-width: 520px;
+  }
+}
+
+/* ================= INTRO PAGE ================= */
+.intro-container {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.intro-card {
+  background: white;
+  max-width: 720px;
+  padding: 50px 40px;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.intro-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
+}
+
+.intro-title {
+  color: #0b5ed7;
+  margin-bottom: 10px;
+}
+
+.intro-subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.intro-points {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.intro-points li {
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.intro-btn {
+  max-width: 300px;
+  margin: auto;
+}
+
+/* ================= PROFESSIONAL HERO ================= */
+
+.hero {
+  height: calc(100vh - 70px);
+  background: url("./assets/hero-bg.jpg") center/115% no-repeat;
+  position: relative;
+
+  /* image tuning */
+  filter: brightness(1.12) contrast(1.08) saturate(1.05);
+
+  /* slow parallax */
+  animation: slowParallax 35s ease-in-out infinite alternate;
+}
+
+
+
+.hero-overlay {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    rgba(10, 30, 60, 0.32),
+    rgba(10, 30, 60, 0.32)
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.6s ease;
+}
+
+
+.hero-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 22px;
+  padding: 55px 50px;
+  max-width: 720px;
+  text-align: center;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.28);
+}
+
+/* TEXT */
+.hero-title {
+  font-size: 32px;
+  color: #0b5ed7;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 28px;
+}
+
+.hero-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  margin-bottom: 35px;
+  color: #222;
+}
+
+/* BUTTON */
+.hero-btn {
+  max-width: 280px;
+  margin: auto;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(13, 110, 253, 0.4);
+}
+
+/* ================= ANIMATIONS ================= */
+
+.animate-fade {
+  animation: fadeUp 1.1s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowParallax {
+  from {
+    background-position: center top;
+  }
+  to {
+    background-position: center bottom;
+  }
+}
+
+
+/* ================= HEADER NAV ================= */
+.nav-links button {
+  background: white;
+  color: #0b5ed7;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-left: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.nav-links button:hover {
+  background: #e9f1ff;
+}
+
+/* ================= LOGIN / SIGNUP ================= */
+.login-container {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  background: white;
+  padding: 45px 40px;
+  border-radius: 18px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.login-card h2 {
+  color: #0b5ed7;
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.login-btn {
+  margin-top: 10px;
+}
+
+.signup-text {
+  font-size: 13px;
+  margin-top: 18px;
+  color: #555;
+}
+
+.signup-text span {
+  color: #0b5ed7;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.signup-text span:hover {
+  text-decoration: underline;
+}
+
+.success-msg {
+  color: #198754;
+  background: #e9f7ef;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.gradcam-overlay-container {
+  position: relative;
+  width: 100%;
+}
+
+.base-xray {
+  position: relative;
+  z-index: 1;
+}
+
+.gradcam-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.45;   /* key part */
+  z-index: 2;
+}
+
+
+
+
+
